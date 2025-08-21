@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Video Maker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      background: #111;
+      color: #fff;
+    }
+    header {
+      padding: 20px;
+      background: #222;
+    }
+    h1 {
+      margin: 0;
+      color: #0ff;
+    }
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #1a1a1a;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,255,255,0.3);
+    }
+    textarea, input, button {
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background: #0ff;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #09c;
+    }
+    video, img {
+      margin-top: 15px;
+      max-width: 100%;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌐 AI Video Maker</h1>
+    <p>Create free 1-minute videos, captions, and images</p>
+  </header>
+
+  <div class="container">
+    <h2>Generate Image</h2>
+    <input type="text" id="imgPrompt" placeholder="Describe your image (e.g. a cat playing guitar)">
+    <button onclick="generateImage()">Generate Image</button>
+    <img id="generatedImg" alt="Generated Image" style="display:none;">
+
+    <h2>Create Video</h2>
+    <textarea id="videoScript" placeholder="Enter script or description..."></textarea>
+    <button onclick="generateVideo()">Generate Video</button>
+    <video id="generatedVideo" controls style="display:none;"></video>
+
+    <h2>Add Captions</h2>
+    <textarea id="captionText" placeholder="Enter captions here..."></textarea>
+    <button onclick="addCaptions()">Add Captions</button>
+
+    <h2>Download</h2>
+    <button onclick="downloadVideo()">Download Video</button>
+  </div>
+
+  <script>
+    function generateImage() {
+      const prompt = document.getElementById('imgPrompt').value;
+      const img = document.getElementById('generatedImg');
+      img.src = "https://picsum.photos/600/400?random=" + Math.floor(Math.random() * 1000);
+      img.style.display = 'block';
+      alert("⚡ Demo: Image generated for '" + prompt + "'");
+    }
+
+    function generateVideo() {
+      const script = document.getElementById('videoScript').value;
+      const video = document.getElementById('generatedVideo');
+      video.src = "https://sample-videos.com/video321/mp4/240/big_buck_bunny_240p_1mb.mp4";
+      video.style.display = 'block';
+      alert("⚡ Demo: Video generated from script '" + script + "'");
+    }
+
+    function addCaptions() {
+      const captions = document.getElementById('captionText').value;
+      alert("⚡ Demo: Captions added: " + captions);
+    }
+
+    function downloadVideo() {
+      alert("⚡ Demo only: In real version, video will download!");
+    }
+  </script>
+</body>
+</html>
